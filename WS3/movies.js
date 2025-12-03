@@ -2,11 +2,14 @@ const express = require("express");
 const axios = require("axios");
 const app = express();
 
+// Load environment variables from .env file
+require("dotenv").config();
+
 // Dynamic port for production and local
 const PORT = process.env.PORT || 4000;
 
 // Your OMDb API key (get one free from https://www.omdbapi.com/apikey.aspx)
-const API_KEY = "97dcc287";
+const API_KEY = process.env.API_KEY 
 
 // Helper function to build table rows
 function row(movie) {
@@ -24,7 +27,14 @@ app.get("/", async (req, res) => {
   const API_URL = `http://www.omdbapi.com/?s=${encodeURIComponent(searchQuery)}&apikey=${API_KEY}`;
 
   try {
-    const { data } = await axios.get(API_URL);
+    //  // Using axios instead of fetch
+    // const { data } = await axios.get(API_URL);
+    
+    //  Built-in fetch instead of axios
+    const response = await fetch(API_URL); // Comment this line if using axios
+    const data = await response.json(); // Comment this line if using axios
+
+
     console.log(`--- Results for "${searchQuery}" ---`);
     let rows = "";
 

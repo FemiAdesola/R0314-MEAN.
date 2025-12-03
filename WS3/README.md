@@ -37,6 +37,7 @@ The app uses **Bootstrap (via jsDelivr CDN)** for styling — all in a single `m
 2. **Install dependencies**
    ```bash
    npm install express axios
+   npm install  dotenv
    ```
 
 3. **Get a free OMDb API key**
@@ -50,6 +51,13 @@ The app uses **Bootstrap (via jsDelivr CDN)** for styling — all in a single `m
    const API_KEY = "xxxxxxxxx";
    ```
    with your own API key.
+5. Create a file `.env` 
+   - put your API_key in .env
+   - Put .env into you .gitignore file
+   - For example
+   ```.env
+   API_KEY = '97dcc280'
+   ```
 
 ---
 
